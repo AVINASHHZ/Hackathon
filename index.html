@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow AI — Your Smart Academic Assistant</title>
+  <meta name="description" content="StudyFlow AI turns your uploaded notes, PDFs, PPTs, and textbooks into summaries, flashcards, quizzes, and personalized study plans. Get exam-ready faster." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">📚</div>
+        StudyFlow AI
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" data-section="features">Features</a></li>
+        <li><a href="#how-it-works" data-section="how-it-works">How It Works</a></li>
+        <li><a href="#progress" data-section="progress">Progress</a></li>
+        <li><a href="#roadmap" data-section="roadmap">Roadmap</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <a href="#final-cta" class="btn btn-primary">✨ Get Started</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="container">
+      <div class="hero-badge reveal">
+        <span>🚀</span> AI-Powered Academic Assistant
+      </div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        Build Stunning <span class="highlight">AI Study Plans</span> Instantly
+      </h1>
+      <p class="hero-subtitle reveal reveal-delay-2">
+        Your Smart Academic Assistant — From Upload to Exam Ready. Turn notes, PDFs, PPTs, and textbooks into summaries, flashcards, quizzes & personalized study plans.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#final-cta" class="btn btn-primary">Get Started</a>
+        <a href="#features" class="btn btn-secondary">View Features</a>
+      </div>
+      <div class="hero-mockup reveal-scale reveal-delay-4">
+        <div class="mockup-window">
+          <div class="mockup-toolbar">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-sidebar">
+              <div class="mockup-sidebar-item active">
+                <span>📊</span> Dashboard
+              </div>
+              <div class="mockup-sidebar-item">
+                <span>📝</span> Flashcards
+              </div>
+              <div class="mockup-sidebar-item">
+                <span>🧠</span> Quizzes
+              </div>
+              <div class="mockup-sidebar-item">
+                <span>📅</span> Planner
+              </div>
+              <div class="mockup-sidebar-item">
+                <span>📁</span> Uploads
+              </div>
+              <div class="mockup-sidebar-item">
+                <span>📈</span> Analytics
+              </div>
+            </div>
+            <div class="mockup-main">
+              <div class="mockup-stat">
+                <div class="mockup-stat-value purple" data-counter="87" data-suffix="%">0%</div>
+                <div class="mockup-stat-label">Exam Readiness</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-value teal" data-counter="142">0</div>
+                <div class="mockup-stat-label">Flashcards Created</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-value green" data-counter="24">0</div>
+                <div class="mockup-stat-label">Quizzes Taken</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-value amber" data-counter="5">0</div>
+                <div class="mockup-stat-label">Days Until Exam</div>
+              </div>
+              <div class="mockup-chart" id="mockupChart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEM SECTION ========== -->
+  <section class="problems" id="problems">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label reveal">⚡ The Problem</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Students <span class="highlight">Struggle</span> Every Day
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          Traditional study methods waste time and increase stress. Here's what students face daily.
+        </p>
+      </div>
+      <div class="problems-grid">
+        <div class="problem-card reveal-left reveal-delay-1">
+          <div class="problem-icon">⏳</div>
+          <h3>Time Wasted Organizing Notes</h3>
+          <p>Hours spent sorting through scattered notes, bookmarks, and downloads instead of actually studying the material.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-2">
+          <div class="problem-icon">🔀</div>
+          <h3>Too Many Separate Apps</h3>
+          <p>Flashcard apps, quiz tools, planners, and note-takers — juggling multiple platforms breaks your flow and focus.</p>
+        </div>
+        <div class="problem-card reveal-right reveal-delay-3">
+          <div class="problem-icon">😰</div>
+          <h3>Exam Stress & Poor Planning</h3>
+          <p>Without a personalized study plan, students cram at the last minute, leading to anxiety and poor performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS SECTION ========== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label reveal">🔧 How It Works</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Three Simple <span class="highlight">Steps</span>
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          From uploading your study materials to being exam-ready — it's that simple.
+        </p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-number">1</div>
+          <div class="step-icon">📤</div>
+          <h3>Upload Your Materials</h3>
+          <p>Upload notes, PDFs, PPTs, and textbooks. StudyFlow AI reads and understands everything you give it.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-number">2</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Creates Study Tools</h3>
+          <p>Instantly get AI-generated summaries, flashcards, and quizzes tailored to your specific study materials.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-number">3</div>
+          <div class="step-icon">📅</div>
+          <h3>Follow Your Planner</h3>
+          <p>A personalized study planner guides your daily study sessions, adapting based on your progress and weaknesses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CORE FEATURES SECTION ========== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label reveal">🎯 Core Features</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Everything You Need to <span class="highlight">Ace Your Exams</span>
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          Powerful AI tools working together in one unified platform to maximize your study efficiency.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon purple">📅</div>
+          <h3>Smart Study Planner</h3>
+          <p>AI builds a day-by-day study schedule tailored to your syllabus, deadlines, and learning pace.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon teal">🃏</div>
+          <h3>AI Flashcard Generator</h3>
+          <p>Auto-generates smart flashcards from your uploaded documents with spaced repetition tracking.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon green">❓</div>
+          <h3>Quiz Generator</h3>
+          <p>Create practice quizzes from your study material — MCQs, short answers, and true/false questions.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-4">
+          <div class="feature-icon amber">📖</div>
+          <h3>Uploaded-File Tutor</h3>
+          <p>Ask questions and get answers exclusively from your uploaded study materials — no hallucinations.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-5">
+          <div class="feature-icon rose">📊</div>
+          <h3>Exam Readiness Score</h3>
+          <p>A real-time score showing how prepared you are for each exam based on your quiz performance and coverage.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-6">
+          <div class="feature-icon blue">🔄</div>
+          <h3>Smart Revision Engine</h3>
+          <p>Automatically surfaces topics you're weakest on and schedules revision at optimal intervals.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-7">
+          <div class="feature-icon indigo">🎯</div>
+          <h3>Weakness Detection</h3>
+          <p>AI identifies your knowledge gaps and suggests targeted practice to strengthen weak areas.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-8">
+          <div class="feature-icon cyan">⚙️</div>
+          <h3>Calendar Auto-Adjustment</h3>
+          <p>Your study plan dynamically adjusts based on progress, missed sessions, and upcoming exam dates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STAND OUT SECTION ========== -->
+  <section class="standout" id="standout">
+    <div class="container">
+      <div class="standout-content">
+        <div class="standout-text">
+          <div class="section-label reveal-left">💎 Why Us</div>
+          <h2 class="section-title reveal-left reveal-delay-1">
+            What Makes Us <span class="highlight">Stand Out</span>
+          </h2>
+          <p class="section-subtitle reveal-left reveal-delay-2">
+            Unlike scattered tools, StudyFlow AI brings everything into one intelligent, adaptive platform built for serious students.
+          </p>
+        </div>
+        <div class="standout-list">
+          <div class="standout-item reveal-right reveal-delay-1">
+            <div class="standout-item-icon">🔗</div>
+            <div>
+              <h4>One Unified Platform</h4>
+              <p>Everything works together — no more switching between flashcard apps, quiz tools, and planners.</p>
+            </div>
+          </div>
+          <div class="standout-item reveal-right reveal-delay-2">
+            <div class="standout-item-icon">🔒</div>
+            <div>
+              <h4>Answers From Your Materials Only</h4>
+              <p>AI answers only from your uploaded study materials — no random internet results or hallucinations.</p>
+            </div>
+          </div>
+          <div class="standout-item reveal-right reveal-delay-3">
+            <div class="standout-item-icon">🧠</div>
+            <div>
+              <h4>Adaptive Study Planning</h4>
+              <p>Your planner learns from your progress and adjusts dynamically to keep you on track.</p>
+            </div>
+          </div>
+          <div class="standout-item reveal-right reveal-delay-4">
+            <div class="standout-item-icon">🎯</div>
+            <div>
+              <h4>Personalized Weakness Detection</h4>
+              <p>Pinpoints exactly where you need more practice and builds targeted revision sessions.</p>
+            </div>
+          </div>
+          <div class="standout-item reveal-right reveal-delay-5">
+            <div class="standout-item-icon">📈</div>
+            <div>
+              <h4>Real-Time Exam Readiness</h4>
+              <p>See exactly how prepared you are with a live readiness score that updates as you study.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CURRENT PROGRESS SECTION ========== -->
+  <section class="progress-section" id="progress">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label reveal">🚧 Current Progress</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          Where We <span class="highlight">Are Now</span>
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          We're building fast. Here's what's already live and what's actively in development.
+        </p>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card reveal reveal-delay-1">
+          <div class="progress-status done">✅ Complete</div>
+          <div class="progress-icon">🎨</div>
+          <h3>UI Dashboard Designed</h3>
+          <p>Full dashboard interface with intuitive navigation and clean layout — ready to use.</p>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill green" data-width="100"></div>
+          </div>
+        </div>
+        <div class="progress-card reveal reveal-delay-2">
+          <div class="progress-status done">✅ Complete</div>
+          <div class="progress-icon">📄</div>
+          <h3>AI Document Reader</h3>
+          <p>Reads and processes PDFs, PPTs, DOCs, and text files with high accuracy.</p>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill green" data-width="100"></div>
+          </div>
+        </div>
+        <div class="progress-card reveal reveal-delay-3">
+          <div class="progress-status active">🔄 Active</div>
+          <div class="progress-icon">🃏</div>
+          <h3>Quiz & Flashcard Gen</h3>
+          <p>AI quiz and flashcard generation is working and being refined for better quality.</p>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill amber" data-width="75"></div>
+          </div>
+        </div>
+        <div class="progress-card reveal reveal-delay-4">
+          <div class="progress-status testing">🧪 Testing</div>
+          <div class="progress-icon">📱</div>
+          <h3>Speed & Mobile Layout</h3>
+          <p>Testing for fast load times and seamless experience across all device sizes.</p>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill blue" data-width="55"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ROADMAP SECTION ========== -->
+  <section class="roadmap" id="roadmap">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label reveal">🗺️ Roadmap</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          What's <span class="highlight">Coming Next</span>
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          Exciting features on the horizon to make StudyFlow AI the ultimate academic companion.
+        </p>
+      </div>
+      <div class="roadmap-timeline">
+        <div class="roadmap-item reveal-left reveal-delay-1">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-item-icon">🎙️</div>
+          <div>
+            <h3>Voice Viva Practice</h3>
+            <p>Practice answering questions out loud with AI-powered voice viva simulations and instant feedback.</p>
+          </div>
+        </div>
+        <div class="roadmap-item reveal-left reveal-delay-2">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-item-icon">📋</div>
+          <div>
+            <h3>Previous Year Paper Analysis</h3>
+            <p>Upload past exam papers and get pattern analysis, frequently asked topics, and predicted question types.</p>
+          </div>
+        </div>
+        <div class="roadmap-item reveal-left reveal-delay-3">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-item-icon">🔮</div>
+          <div>
+            <h3>Important Topic Prediction</h3>
+            <p>AI predicts which topics are most likely to appear in your upcoming exams based on patterns and trends.</p>
+          </div>
+        </div>
+        <div class="roadmap-item reveal-left reveal-delay-4">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-item-icon">🌐</div>
+          <div>
+            <h3>Multi-Language Support</h3>
+            <p>Study in your preferred language with full multi-language support for summaries, flashcards, and quizzes.</p>
+          </div>
+        </div>
+        <div class="roadmap-item reveal-left reveal-delay-5">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-item-icon">👥</div>
+          <div>
+            <h3>Collaborative Study Groups</h3>
+            <p>Create and join study groups, share flashcard decks, and compete on quizzes with classmates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FINAL CTA SECTION ========== -->
+  <section class="final-cta" id="final-cta">
+    <div class="container">
+      <h2 class="final-cta-title reveal">
+        Ready to Become <span class="highlight">Exam-Ready</span> Faster?
+      </h2>
+      <p class="final-cta-subtitle reveal reveal-delay-1">
+        Join students who are studying smarter with AI. Upload your materials and start learning in minutes.
+      </p>
+      <a href="#" class="btn btn-primary reveal reveal-delay-2">
+        🚀 Start Learning with StudyFlow AI
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 StudyFlow AI. Built with 💜 for students everywhere.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
